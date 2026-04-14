@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全网热点选题智能监测系统</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/output.css">
+</head>
+<body class="bg-bg-color min-h-screen">
+    <!-- 顶部导航 -->
+    <header class="bg-white border-b-3 border-border-color py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="font-jetbrains font-bold text-2xl">全网热点监测</h1>
+            <button id="refresh-btn" class="btn btn-primary">刷新</button>
+        </div>
+    </header>
+    
+    <!-- 主要内容 -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- 左侧筛选栏 -->
+            <aside class="w-full md:w-64 sticky top-4 self-start">
+                <div class="bg-white border-3 border-border-color p-5">
+                    <h2 class="font-jetbrains font-bold text-lg mb-4">筛选</h2>
+                    
+                    <!-- 瓜级筛选 -->
+                    <div class="mb-6">
+                        <h3 class="font-jetbrains font-bold text-sm mb-2">瓜级</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="level" value="超级大瓜" class="filter-checkbox mr-2">
+                                <span>超级大瓜</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="level" value="大瓜" class="filter-checkbox mr-2">
+                                <span>大瓜</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="level" value="中瓜" class="filter-checkbox mr-2">
+                                <span>中瓜</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="level" value="小瓜" class="filter-checkbox mr-2">
+                                <span>小瓜</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- 风险筛选 -->
+                    <div class="mb-6">
+                        <h3 class="font-jetbrains font-bold text-sm mb-2">风险</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="risk" value="全部" class="filter-checkbox mr-2" checked>
+                                <span>显示全部</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="risk" value="低" class="filter-checkbox mr-2">
+                                <span>低风险</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="risk" value="中" class="filter-checkbox mr-2">
+                                <span>中风险</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="risk" value="高" class="filter-checkbox mr-2">
+                                <span>高风险</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="risk" value="禁做" class="filter-checkbox mr-2">
+                                <span>禁做</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- 类目筛选 -->
+                    <div class="mb-6">
+                        <h3 class="font-jetbrains font-bold text-sm mb-2">类目</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="category" value="全部" class="filter-checkbox mr-2" checked>
+                                <span>全部类目</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="category" value="出轨" class="filter-checkbox mr-2">
+                                <span>出轨/离婚</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="category" value="撕逼" class="filter-checkbox mr-2">
+                                <span>明星撕逼</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="category" value="偷税" class="filter-checkbox mr-2">
+                                <span>法制瓜</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- 平台筛选 -->
+                    <div class="mb-6">
+                        <h3 class="font-jetbrains font-bold text-sm mb-2">平台</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="platform" value="全部" class="filter-checkbox mr-2" checked>
+                                <span>全部平台</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="platform" value="抖音" class="filter-checkbox mr-2">
+                                <span>抖音</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="platform" value="微博" class="filter-checkbox mr-2">
+                                <span>微博</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="platform" value="百度" class="filter-checkbox mr-2">
+                                <span>百度</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="platform" value="知乎" class="filter-checkbox mr-2">
+                                <span>知乎</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- 排序 -->
+                    <div>
+                        <h3 class="font-jetbrains font-bold text-sm mb-2">排序</h3>
+                        <select id="sort-select" class="w-full border-3 border-border-color rounded-none p-2">
+                            <option value="increase">按热度涨幅</option>
+                            <option value="absolute">按绝对热度</option>
+                        </select>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- 右侧热点列表 -->
+            <div class="flex-1">
+                <div id="trends-container" class="space-y-4">
+                    <!-- 热点卡片将通过JS动态渲染 -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

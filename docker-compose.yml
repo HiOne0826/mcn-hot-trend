@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - TIKHUB_API_KEY=${TIKHUB_API_KEY}
+      - VOLC_ACCESS_KEY=${VOLC_ACCESS_KEY}
+      - VOLC_SECRET_KEY=${VOLC_SECRET_KEY}

@@ -1,0 +1,50 @@
+{
+  "levels": [
+    {
+      "name": "超级大瓜",
+      "condition": "heat_1h_increase > 200000 OR (on_douyin AND on_weibo)",
+      "tag_color": "bg-blue text-white"
+    },
+    {
+      "name": "大瓜",
+      "condition": "heat_current > 500000",
+      "tag_color": "border-blue text-blue"
+    },
+    {
+      "name": "中瓜",
+      "condition": "heat_current > 200000",
+      "tag_color": "border-gray-600 text-gray-600"
+    },
+    {
+      "name": "小瓜",
+      "condition": "heat_current > 0",
+      "tag_color": "border-gray-400 text-gray-400"
+    }
+  ],
+  "categories": {
+    "出轨": {"keywords": ["出轨", "劈腿", "深夜约会"], "risk_level": "低"},
+    "离婚": {"keywords": ["离婚", "分居"], "risk_level": "低"},
+    "偷税": {"keywords": ["偷税", "税务"], "risk_level": "高"},
+    "撕逼": {"keywords": ["撕逼", "互撕"], "risk_level": "中"},
+    "网红": {"keywords": ["网红", "主播"], "risk_level": "低"},
+    "法制": {"keywords": ["法律", "法院", "判决"], "risk_level": "中"}
+  },
+  "risk_levels": {
+    "低": {"color": "border-green-500 text-green-500"},
+    "中": {"color": "border-yellow-500 text-yellow-500"},
+    "高": {"color": "border-red-500 text-red-500"},
+    "禁做": {"color": "bg-black text-white"}
+  },
+  "account_matching": {
+    "超级大瓜": "娱乐八卦号",
+    "大瓜": "娱乐八卦号",
+    "中瓜": "综合账号",
+    "小瓜": "垂直领域账号",
+    "出轨": "娱乐八卦号",
+    "离婚": "娱乐八卦号",
+    "偷税": "社会评论号",
+    "法制": "社会评论号",
+    "网红": "网红账号",
+    "撕逼": "娱乐八卦号"
+  }
+}

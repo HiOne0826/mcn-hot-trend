@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+apscheduler
+requests
+python-dotenv
+volcengine
+pydantic
+sqlalchemy
+jinja2

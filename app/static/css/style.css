@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .card {
+    @apply bg-white border-3 border-border-color rounded-none p-5 mb-4 transition-all duration-200;
+  }
+  
+  .card:hover {
+    @apply border-accent-color -translate-x-1 -translate-y-1 shadow-beast;
+  }
+  
+  .btn {
+    @apply font-jetbrains font-bold bg-white border-3 border-border-color rounded-none px-4 py-2 cursor-pointer transition-all duration-200;
+  }
+  
+  .btn:hover {
+    @apply bg-hover-bg text-hover-text;
+  }
+  
+  .btn-primary {
+    @apply border-accent-color bg-accent-color text-white;
+  }
+  
+  .btn-primary:hover {
+    @apply bg-white text-accent-color;
+  }
+  
+  .tag {
+    @apply inline-block font-jetbrains text-sm font-bold border-2 border-current px-2.5 py-1 rounded-none mr-2 mb-2;
+  }
+  
+  .tag-super-hot {
+    @apply bg-accent-color text-white;
+  }
+  
+  .tag-hot {
+    @apply border-accent-color text-accent-color;
+  }
+  
+  .tag-medium {
+    @apply border-text-secondary text-text-secondary;
+  }
+  
+  .tag-small {
+    @apply border-gray-400 text-gray-400;
+  }
+  
+  .tag-risk-low {
+    @apply border-green-500 text-green-500;
+  }
+  
+  .tag-risk-medium {
+    @apply border-yellow-500 text-yellow-500;
+  }
+  
+  .tag-risk-high {
+    @apply border-red-500 text-red-500;
+  }
+  
+  .tag-risk-forbidden {
+    @apply bg-black text-white;
+  }
+}

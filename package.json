@@ -1,0 +1,16 @@
+{
+  "name": "mcn-hot-trend",
+  "version": "1.0.0",
+  "description": "全网热点选题智能监测系统",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx tailwindcss -i ./app/static/css/style.css -o ./app/static/css/output.css --watch",
+    "build": "npx tailwindcss -i ./app/static/css/style.css -o ./app/static/css/output.css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}
